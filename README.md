@@ -8,12 +8,13 @@ A small RAG-based project for querying Tesla's 2022 annual report using semantic
 - Splits the filing into searchable chunks
 - Stores the chunks in a local Chroma vector database
 - Uses LangChain + Groq to answer financial and business questions from the document
-- Exposes a simple Streamlit interface for chat-style querying
+- Exposes a Next.js interface with a FastAPI backend for chat-style querying
 
 ## Project structure
 
 - `agent.py` — LLM agent and retrieval tools
-- `app.py` — Streamlit frontend
+- `api.py` — FastAPI backend for the Next.js frontend
+- `frontend/` — Next.js frontend
 - `create_memory.py` — PDF ingestion and vector database creation
 - `requirements.txt` — Python dependencies
 - `data/` — place your Tesla PDF here
@@ -53,16 +54,27 @@ data/
 python create_memory.py
 ```
 
-6. Run the app
+6. Start the API backend
 
 ```bash
-streamlit run app.py
+uvicorn api:app --reload --port 8000
 ```
+
+7. Start the Next.js frontend in a second terminal
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000` in your browser. Set `NEXT_PUBLIC_API_URL` if the API is running on a different host or port.
 
 ## Notes
 
 - The `data` folder and `chroma_db` folder are local runtime artifacts.
 - Do not commit your `.env` file or virtual environment.
+- `app.py` is retained as a legacy Streamlit interface but is no longer required.
 - This project is designed for local experimentation and document Q&A.
 
 ## License

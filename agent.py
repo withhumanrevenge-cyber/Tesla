@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 CHROMA_DIR = "./chroma_db"
-COLLECTION_NAME = "tesla_10k"
+COLLECTION_NAME = "Financial_detail_of_Tesla_2022"
 
 _collection = None
 _llm = None
